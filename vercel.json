@@ -1,0 +1,33 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-1A/L/GqlTGBhwJJpL/rsMy9m2QlJu5VXN90BGqceCEc=' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-emLqkI2JfkV+QrWbGtIMC98mvS4A9mOrwqiF3q6DpWc=' 'sha256-O46I7WoLw+oLwiQItUuIsMR7z/i1cpwTOTgnDKuC4Sc=' 'sha256-8feae4O42JIRybPDThQxC8JYNm7zj1FqqgMenuiZbng=' 'sha256-/QVwOuuuwRngwzv0uRXhM3wlDgYLdka8UPg1RInYuMw=' 'sha256-cFafvYLJDNAWOSmvAaRBE1jVNygU5SYe/8KNAiXKWEQ=' 'sha256-hX63rtqeTEXm0u8pArun43lAukG19NQK6YnOl84cq1g=' 'sha256-Dx9TaeCtx28vOIP0/eiyJh5OXnoflr+jzIS7xK95HVE=' 'sha256-5eQiQ0HjeLWplVvFkhu8DLCiEU8Px/sbvfGgU5HxHkQ=' 'sha256-VMafSkhG9oEOLVpl6nmPhhLE84GuDqQlDv4H5CQkWA8=' 'sha256-BV5Gro+G9rIDYtr1ol53UWgdqa9jc+uCdQtHEV7hjlQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    }
+  ]
+}

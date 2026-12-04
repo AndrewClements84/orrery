@@ -1,0 +1,2429 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0e13;
+  --surface: #10141b;
+  --surface-raised: #151a22;
+  --border: #272d37;
+  --text: #ecedf1;
+  --muted: #9aa3b2;
+  --faint: #697484;
+  --peach: #edb08d;
+  --sans: var(--font-sans), 'Segoe UI', sans-serif;
+  --display: var(--font-display), 'Segoe UI', sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button {
+  border: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--peach);
+  outline-offset: 5px;
+}
+button {
+  touch-action: manipulation;
+}
+::selection {
+  background: #edb08d44;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+select,
+a {
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s;
+}
+kbd {
+  font: 12px var(--sans);
+  border: 1px solid #343b46;
+  border-radius: 4px;
+  padding: 3px 5px;
+  color: var(--muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 20px;
+  padding: 12px;
+  background: var(--peach);
+  color: #10141b;
+  z-index: 50;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.app-header {
+  height: 85px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3.5%;
+  background: #0d1016;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 23px var(--display);
+  letter-spacing: 4px;
+}
+.brand-icon {
+  display: flex;
+  color: var(--peach);
+  margin-right: 1px;
+}
+.brand-divider {
+  height: 22px;
+  width: 1px;
+  background: #333943;
+  margin: 0 8px;
+}
+.brand-caption {
+  font: 400 13px var(--sans);
+  letter-spacing: 0.2px;
+  color: var(--muted);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+.edition {
+  font: 12px var(--display);
+  letter-spacing: 1.8px;
+  color: #8f99a9;
+}
+.search-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #151a22;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px 10px;
+  color: #b5bdc9;
+  font-size: 13px;
+}
+.search-button kbd {
+  margin-left: 23px;
+  border: 0;
+  background: #232a34;
+  font-size: 12px;
+}
+.search-button:hover {
+  background: #202631;
+}
+.icon-button {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.icon-button:hover {
+  background: #ffffff0b;
+  color: var(--text);
+}
+.help-button {
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.main-shell {
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 47px 3.5% 0;
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 1.9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: block;
+}
+.page-heading .eyebrow {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--peach);
+}
+.page-heading .eyebrow > span {
+  height: 5px;
+  width: 5px;
+  border: 1px solid var(--peach);
+  border-radius: 50%;
+}
+.page-heading h1 {
+  font-family: var(--display);
+  font-size: clamp(27px, 2.65vw, 42px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+  line-height: 1.35;
+  margin: 13px 0 9px;
+}
+.page-heading h1 em {
+  font-family: Georgia, serif;
+  color: var(--peach);
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+.page-heading p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.mobile-break {
+  display: none;
+}
+.system-badge {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  border: 1px solid var(--border);
+  padding: 13px 18px;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #1d2025, #11151b);
+}
+.system-symbol {
+  font:
+    35px Georgia,
+    serif;
+  color: var(--peach);
+}
+.system-badge strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.system-badge div > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.workspace-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+.workspace-bar nav {
+  display: flex;
+  gap: 30px;
+}
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 0 17px;
+  position: relative;
+  white-space: nowrap;
+}
+.nav-tab.active {
+  color: var(--peach);
+}
+.nav-tab.active:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--peach);
+}
+.nav-tab:hover {
+  color: var(--text);
+}
+.workspace-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  color: var(--faint);
+  padding-bottom: 17px;
+}
+.count {
+  font-size: 12px;
+  border: 1px solid #53443b;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 335px;
+  gap: 22px;
+}
+.orbit-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.solar-map {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 50%, #19212b44, transparent 70%), #0e1219;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 438px;
+}
+.solar-map:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.65;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #7c8999 80%, transparent),
+    radial-gradient(1px 1px at 27% 63%, #798795 80%, transparent),
+    radial-gradient(1px 1px at 71% 72%, #627487 80%, transparent),
+    radial-gradient(1px 1px at 83% 22%, #8594a6 80%, transparent),
+    radial-gradient(1px 1px at 41% 17%, #64788e 80%, transparent),
+    radial-gradient(1px 1px at 65% 39%, #8594a6 80%, transparent);
+  background-size:
+    231px 197px,
+    287px 307px,
+    379px 271px,
+    437px 413px,
+    487px 281px,
+    557px 531px;
+}
+.map-top,
+.map-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  left: 24px;
+  right: 20px;
+  z-index: 3;
+}
+.map-top {
+  top: 17px;
+  font: 12px var(--display);
+  letter-spacing: 1.5px;
+  color: #b8c0cc;
+}
+.map-top > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-coordinate {
+  color: var(--faint);
+  margin-left: 3px;
+}
+.live-dot {
+  width: 5px;
+  height: 5px;
+  background: #d4ae84;
+  border-radius: 50%;
+}
+.map-bottom {
+  bottom: 19px;
+  font-size: 12px;
+  color: #758193;
+  gap: 10px;
+}
+.map-bottom > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.crosshair {
+  font: 19px var(--display);
+  color: #bda68c;
+}
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000/650;
+  margin: 10px 0;
+}
+.orbit-lines {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+}
+.sun > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffefd0,
+    #f6ba67 45%,
+    #d67532 83%
+  );
+  box-shadow:
+    0 0 16px #edab5970,
+    0 0 50px #edab5920,
+    0 0 110px #edab5915;
+}
+.sun small {
+  position: absolute;
+  top: calc(100% + 10px);
+  font: 12px var(--display);
+  letter-spacing: 1.7px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b99c78;
+}
+.map-planet {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  background: transparent;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  border-radius: 50%;
+}
+.map-planet:focus-visible {
+  outline-offset: 1px;
+}
+.planet-target {
+  height: calc(var(--planet-size) + 13px);
+  width: calc(var(--planet-size) + 13px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.map-planet.selected .planet-target {
+  border-color: #b29273;
+  background: #e2b48b08;
+  box-shadow: 0 0 0 5px #edb08d05;
+}
+.map-planet:hover .planet-target {
+  border-color: #a09b92;
+}
+.map-planet .globe {
+  width: var(--planet-size);
+  height: var(--planet-size);
+  flex-shrink: 0;
+}
+.map-planet-label {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--planet-size) / 2 + 9px);
+  transform: translateX(-50%);
+  font: 12px var(--sans);
+  color: #a5afbe;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+.map-planet-label > span {
+  display: none;
+}
+.selected .map-planet-label {
+  color: var(--peach);
+}
+.selected .map-planet-label > span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-align: center;
+  margin-top: 3px;
+  opacity: 0.7;
+}
+.belt-label {
+  position: absolute;
+  top: 30%;
+  left: 29%;
+  font: 12px var(--display);
+  letter-spacing: 1.5px;
+  color: #646b76;
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+.solar-map.expanded {
+  position: fixed;
+  inset: 20px;
+  z-index: 40;
+  background-color: #0b1017;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 0 0 50px #05080be8;
+  align-items: center;
+}
+.expanded .orbit-stage {
+  max-height: calc(100dvh - 140px);
+  width: auto;
+  max-width: 100%;
+  height: calc(100dvh - 140px);
+  aspect-ratio: 1000/650;
+}
+.simulation-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 21px;
+  border-top: 1px solid var(--border);
+  gap: 12px;
+  min-height: 74px;
+  background: #12171f;
+}
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.play-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--peach);
+  color: #2a2522;
+  height: 34px;
+  width: 34px;
+  border-radius: 50%;
+}
+.play-button:hover {
+  background: #f6c8ad;
+  box-shadow: 0 0 22px #edb08d28;
+}
+.playback strong {
+  font-size: 12px;
+  display: block;
+  font-weight: 500;
+}
+.playback div > span {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.time-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.select-wrap select {
+  appearance: none;
+  color: var(--text);
+  background: #1b212b;
+  border: 1px solid #343c49;
+  border-radius: 5px;
+  padding: 9px 35px 9px 12px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.select-wrap > svg {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  color: #9aa4b3;
+}
+.speed-select select {
+  font-size: 12px;
+  padding: 7px 27px 7px 10px;
+  background: transparent;
+  border-color: #343b45;
+}
+.elapsed {
+  font: 12px var(--display);
+  font-variant-numeric: tabular-nums;
+  min-width: 42px;
+  color: var(--muted);
+}
+/* Procedural planetary materials: self-contained, no remote image payloads. */
+.globe {
+  position: relative;
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  isolation: isolate;
+}
+.sphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset -22px -10px 30px #000b,
+    inset 2px 2px 6px #ffffff20,
+    0 0 1px 1px #ffffff0a;
+  background-color: #9c9388;
+  overflow: hidden;
+}
+.sphere:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 25% 25%,
+    #ffffff1a,
+    transparent 45%,
+    #0006 85%
+  );
+  box-shadow: inset -7px -4px 15px #0008;
+}
+.planet-ring {
+  display: none;
+}
+.mercury .sphere {
+  background:
+    radial-gradient(
+      ellipse at 30% 28%,
+      #4f4c47 0 3%,
+      #b3a69a 4% 6%,
+      transparent 7%
+    ),
+    radial-gradient(
+      ellipse at 60% 64%,
+      #615d56 0 8%,
+      #a69a89 9% 11%,
+      transparent 12%
+    ),
+    radial-gradient(ellipse at 40% 70%, #655e54 0 4%, transparent 8%),
+    repeating-conic-gradient(
+      from 15deg,
+      #91867b 0deg,
+      #a89b89 22deg,
+      #8b8177 40deg
+    );
+  filter: contrast(1.1);
+}
+.venus .sphere {
+  background: repeating-linear-gradient(
+    158deg,
+    #b69260 0%,
+    #cfad74 7%,
+    #e3c38c 14%,
+    #c7a06b 19%,
+    #ead1a1 25%,
+    #c5a16b 30%
+  );
+}
+.earth .sphere {
+  background:
+    radial-gradient(ellipse at 36% 17%, #e8e9dc 0 7%, transparent 9%),
+    radial-gradient(ellipse at 33% 31%, #a7b0a2 0 12%, transparent 13%),
+    radial-gradient(ellipse at 41% 49%, #697f62 0 13%, transparent 14%),
+    radial-gradient(ellipse at 45% 62%, #aab3a0 0 6%, transparent 8%),
+    radial-gradient(ellipse at 75% 37%, #799a80 0 14%, transparent 17%),
+    radial-gradient(ellipse at 26% 73%, #a6b5b7 0 5%, transparent 8%),
+    repeating-linear-gradient(
+      14deg,
+      transparent 0 14%,
+      #e6f0f04d 15% 17%,
+      transparent 18% 23%
+    ),
+    radial-gradient(circle at 30% 20%, #658fac, #386b93 55%, #16334a);
+  box-shadow:
+    inset -22px -10px 30px #000b,
+    inset 2px 2px 8px #9bd8fb50,
+    0 0 14px #81b9e81c;
+}
+.mars .sphere {
+  background:
+    radial-gradient(ellipse at 30% 30%, #92533c 0 10%, transparent 22%),
+    radial-gradient(ellipse at 68% 68%, #704637 0 12%, transparent 25%),
+    radial-gradient(ellipse at 40% 3%, #e7d6bb 0 3%, transparent 8%),
+    repeating-linear-gradient(
+      23deg,
+      #a97050 0%,
+      #bc8660 12%,
+      #a9684b 27%,
+      #cb946b 40%
+    );
+}
+.jupiter .sphere {
+  background:
+    radial-gradient(
+      ellipse at 30% 66%,
+      #9b4f37 0 7%,
+      #c49776 8% 12%,
+      transparent 14%
+    ),
+    repeating-linear-gradient(
+      174deg,
+      #cdb99b 0 7%,
+      #9f7c60 8% 11%,
+      #dbcbb2 12% 19%,
+      #a67e5d 20% 24%,
+      #ddceb5 25% 29%,
+      #b29273 30% 34%
+    );
+}
+.saturn .sphere {
+  background: repeating-linear-gradient(
+    174deg,
+    #c4b38e 0 5%,
+    #cfbe9d 6% 10%,
+    #aa9473 11% 12%,
+    #d6c5a1 13% 17%,
+    #beaa85 18% 24%
+  );
+  box-shadow:
+    inset -22px -7px 30px #000c,
+    inset 3px 2px 8px #eee1c244;
+  z-index: 2;
+}
+.saturn .planet-ring {
+  display: block;
+  position: absolute;
+  inset: 32% -41%;
+  border-radius: 50%;
+  border: 13px solid #ae9b78;
+  transform: rotate(-29deg);
+  background: transparent;
+  box-shadow:
+    0 0 0 2px #504a3a,
+    0 0 0 4px #b6a78a77,
+    inset 0 0 0 2px #29271f,
+    inset 0 0 0 5px #c7b08e;
+  z-index: 3;
+  clip-path: polygon(-10% 36%, 110% 36%, 110% 110%, -10% 110%);
+  opacity: 0.9;
+}
+.saturn:before {
+  content: '';
+  position: absolute;
+  inset: 32% -41%;
+  border-radius: 50%;
+  border: 13px solid #a08e70;
+  transform: rotate(-29deg);
+  box-shadow: 0 0 0 3px #a1927777;
+  z-index: 1;
+  clip-path: polygon(-10% -10%, 110% -10%, 110% 40%, -10% 40%);
+  opacity: 0.9;
+}
+.uranus .sphere {
+  background: linear-gradient(140deg, #afd5d4, #80b9bb 45%, #6f9da5);
+  box-shadow:
+    inset -22px -10px 30px #000a,
+    inset 3px 3px 8px #ffffff25;
+}
+.neptune .sphere {
+  background: repeating-linear-gradient(
+    168deg,
+    #5374ac 0%,
+    #6b88ba 12%,
+    #4b6c9e 20%,
+    #5377b3 35%
+  );
+  box-shadow:
+    inset -22px -10px 30px #000b,
+    inset 3px 3px 8px #abbdec33;
+}
+.map-planet .sphere,
+.world-card .sphere,
+.search-results .sphere {
+  box-shadow:
+    inset -6px -3px 9px #000b,
+    inset 1px 1px 2px #ffffff20;
+}
+.map-planet .saturn .planet-ring,
+.map-planet .saturn:before,
+.world-card .saturn .planet-ring,
+.world-card .saturn:before,
+.search-results .saturn .planet-ring,
+.search-results .saturn:before {
+  border-width: 3px;
+  box-shadow: 0 0 0 1px #a1927777;
+}
+.dossier {
+  padding: 18px 23px 20px;
+  position: relative;
+  background: linear-gradient(135deg, #171c24, #11151c 65%);
+}
+.dossier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dossier-top .eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.9px;
+}
+.bookmark-button {
+  height: 28px;
+  width: 28px;
+}
+.is-saved {
+  color: var(--peach);
+}
+.hero-planet {
+  pointer-events: none;
+  height: 171px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: planet-arrive 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.hero-planet > .globe {
+  width: 108px;
+  height: 108px;
+  transform: rotate(-5deg);
+  margin-top: 1px;
+}
+.hero-planet > .saturn {
+  width: 102px;
+  height: 102px;
+}
+.planet-aura {
+  position: absolute;
+  inset: -20% -15%;
+}
+.planet-orbit {
+  position: absolute;
+  width: 220px;
+  height: 135px;
+  top: 17px;
+  border: 1px solid #ffffff05;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  z-index: 0;
+}
+.dossier-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.dossier-name .eyebrow {
+  color: var(--peach);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+}
+.dossier-name h2 {
+  font: 400 35px var(--display);
+  letter-spacing: -1.4px;
+  margin-top: 5px;
+}
+.planet-pagination {
+  display: flex;
+  gap: 1px;
+  margin-bottom: 2px;
+}
+.planet-pagination .icon-button {
+  width: 27px;
+  height: 29px;
+}
+.planet-description {
+  font-size: 12px;
+  color: #a5adba;
+  line-height: 1.8;
+  margin: 12px 0 18px;
+  min-height: 65px;
+}
+.planet-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  gap: 19px 10px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.planet-stats dt {
+  font-size: 12px;
+  letter-spacing: 1.25px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.planet-stats dd {
+  font-family: var(--display);
+  font-size: 16px;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+.planet-stats small {
+  font: 12px var(--sans);
+  color: var(--muted);
+}
+.compare-link {
+  width: 100%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  font-size: 12px;
+  background: transparent;
+  color: #d3b29a;
+  padding: 16px 0 0;
+}
+.compare-link > span {
+  margin-left: auto;
+  color: #9a8979;
+  font-size: 16px;
+}
+.compare-link:hover {
+  color: #f5c29f;
+}
+.worlds-section {
+  margin-top: 29px;
+}
+.worlds-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.worlds-heading h2 {
+  font-size: 14px;
+  font-weight: 450;
+}
+.worlds-heading > span {
+  font-size: 12px;
+  color: var(--faint);
+}
+.world-strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+.world-card {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  padding: 19px 7px 17px;
+  background: #11151c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  min-width: 0;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    background 0.25s;
+}
+.world-card > .globe {
+  width: 34px;
+  height: 34px;
+  margin: 0 0 15px;
+  transition: transform 0.4s;
+}
+.world-card:hover {
+  transform: translateY(-3px);
+  border-color: #655447;
+  background: #1a1c21;
+}
+.world-card:hover > .globe {
+  transform: translateY(-2px) rotate(-7deg);
+}
+.world-card.active {
+  border-color: #8b6d56;
+  background: linear-gradient(145deg, #32281f75, #191a1f);
+}
+.world-card strong {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.world-card > span:not(.globe) {
+  font-size: 12px;
+  color: var(--muted);
+}
+.saved-marker {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--peach);
+}
+.discovery-banner {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  border: 1px solid #40372f;
+  border-radius: 9px;
+  margin-top: 25px;
+  padding: 19px 22px;
+  background: linear-gradient(100deg, #25201c88, #17191e);
+}
+.discovery-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edb08d0c;
+  border: 1px solid #544234;
+  border-radius: 50%;
+  height: 41px;
+  width: 41px;
+  flex-shrink: 0;
+  color: var(--peach);
+}
+.discovery-banner .eyebrow {
+  font-size: 12px;
+  color: var(--peach);
+  letter-spacing: 1.6px;
+  margin-bottom: 7px;
+}
+.discovery-banner p {
+  font-size: 12px;
+  color: #cac8c7;
+  line-height: 1.6;
+}
+.fact-tag {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #a59180;
+  border: 1px solid #4a3d32;
+  border-radius: 4px;
+  padding: 7px 10px;
+}
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 0 27px;
+  color: var(--faint);
+  gap: 16px;
+  font-size: 12px;
+}
+.app-footer > span,
+.app-footer > div,
+.app-footer a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-footer > span svg {
+  color: #ab9988;
+}
+.app-footer > div {
+  gap: 14px;
+}
+.app-footer button {
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  color: var(--faint);
+}
+.app-footer a:hover,
+.app-footer button:hover {
+  color: var(--text);
+}
+.footer-separator {
+  color: #38404d;
+}
+.compare-panel,
+.collection-panel {
+  padding: 35px;
+  min-height: 590px;
+  animation: panel-arrive 0.35s ease;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-heading > svg {
+  color: var(--peach);
+}
+.section-heading .eyebrow {
+  font-size: 12px;
+  color: var(--peach);
+}
+.section-heading h2 {
+  font: 400 30px var(--display);
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+.section-heading p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.compare-worlds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 35px auto 25px;
+  max-width: 760px;
+  gap: 80px;
+}
+.compare-world {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.compare-world > .globe {
+  width: 95px;
+  height: 95px;
+  margin-bottom: 9px;
+}
+.compare-world > .select-wrap select {
+  min-width: 180px;
+  font-size: 16px;
+}
+.compare-world > span:last-child {
+  font-size: 12px;
+  color: var(--muted);
+}
+.comparison-rows {
+  max-width: 760px;
+  margin: auto;
+}
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 21px 0;
+  border-top: 1px solid var(--border);
+  gap: 30px;
+}
+.comparison-row > div:first-child {
+  text-align: right;
+}
+.comparison-row strong {
+  font: 400 22px var(--display);
+  display: block;
+  letter-spacing: -0.5px;
+}
+.comparison-row > div > span {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+.comparison-center {
+  text-align: center;
+}
+.comparison-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.comparison-bars i {
+  height: 3px;
+  border-radius: 4px;
+  display: block;
+  min-width: 2px;
+  transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.comparison-insight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: var(--peach);
+  font-size: 13px;
+  margin-top: 22px;
+}
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+}
+.collection-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 30px 20px 22px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 10%, #edb08d06, transparent 70%), #141922;
+}
+.collection-card > .icon-button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+.collection-card > .globe {
+  width: 80px;
+  height: 80px;
+  display: block;
+  margin: 15px auto 35px;
+}
+.collection-card .eyebrow {
+  font-size: 12px;
+}
+.collection-card h3 {
+  font: 26px var(--display);
+  margin: 8px 0;
+}
+.collection-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  min-height: 45px;
+}
+.primary-button {
+  background: var(--peach);
+  color: #29201d;
+  border: 1px solid var(--peach);
+  padding: 11px 17px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  margin-top: 20px;
+}
+.primary-button:hover {
+  background: #f6c5a8;
+}
+.collection-card .primary-button {
+  background: transparent;
+  border-color: #5e4a3c;
+  color: var(--peach);
+  width: 100%;
+  font-size: 12px;
+}
+.collection-card .primary-button:hover {
+  background: #edb08d12;
+}
+.empty-collection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+  text-align: center;
+}
+.empty-collection > svg {
+  color: #a78870;
+  margin-bottom: 25px;
+}
+.empty-collection h3 {
+  font: 27px var(--display);
+  margin-bottom: 12px;
+}
+.empty-collection p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.storage-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: 30px;
+}
+dialog {
+  border: 1px solid #39404c;
+  border-radius: 14px;
+  padding: 0;
+  color: var(--text);
+  background: #141922;
+  box-shadow: 0 30px 100px #0009;
+  max-width: calc(100vw - 32px);
+  animation: panel-arrive 0.2s ease;
+}
+dialog::backdrop {
+  background: #04070bbd;
+  backdrop-filter: blur(7px);
+}
+.search-dialog {
+  width: 560px;
+  max-height: 80dvh;
+  overflow: hidden;
+}
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--peach);
+}
+.search-input input {
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+  width: 100%;
+  padding: 8px 0;
+  min-width: 0;
+}
+.search-input input::placeholder {
+  color: var(--muted);
+}
+.search-results {
+  padding: 8px;
+  overflow: auto;
+  max-height: 55dvh;
+}
+.search-results > button {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  border-radius: 7px;
+  padding: 13px 18px;
+}
+.search-results > button:hover {
+  background: #232a35;
+}
+.search-results .globe {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+}
+.search-results strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.search-results small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.search-distance {
+  font: 12px var(--display);
+  color: var(--muted);
+  margin-left: auto;
+}
+.dialog-footer {
+  padding: 13px 19px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+.no-results {
+  padding: 45px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.help-dialog {
+  width: 520px;
+  padding: 35px;
+  max-height: 85dvh;
+  overflow: auto;
+}
+.dialog-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.peach {
+  color: var(--peach);
+}
+.help-dialog > .eyebrow {
+  font-size: 12px;
+  color: var(--peach);
+  margin-top: 22px;
+}
+.help-dialog h2 {
+  font: 34px var(--display);
+  letter-spacing: -1px;
+  margin: 10px 0 14px;
+}
+.help-dialog > p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.model-note {
+  padding: 17px;
+  background: #1d232d;
+  border: 1px solid #323b48;
+  border-radius: 7px;
+  margin-top: 24px;
+}
+.model-note strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.model-note p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 8px;
+}
+.help-dialog h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 25px;
+}
+.shortcuts {
+  margin: 15px 0 26px;
+}
+.shortcuts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.shortcuts dt {
+  color: var(--muted);
+}
+.shortcuts dd {
+  margin: 0;
+}
+.source-link {
+  font-size: 12px;
+  color: var(--peach);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 30px);
+}
+.toast:not(:empty) {
+  background: #252b35;
+  border: 1px solid #596171;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 30px #0005;
+}
+@keyframes planet-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes panel-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1500px) {
+  .explorer-grid {
+    grid-template-columns: minmax(0, 1fr) 365px;
+  }
+  .dossier {
+    padding: 22px 28px;
+  }
+  .hero-planet {
+    height: 215px;
+  }
+  .hero-planet > .globe {
+    width: 130px;
+    height: 130px;
+  }
+  .planet-description {
+    font-size: 14px;
+    min-height: 80px;
+  }
+  .planet-stats {
+    padding: 22px 0;
+    gap: 25px 10px;
+  }
+  .planet-stats dd {
+    font-size: 18px;
+  }
+  .dossier-name h2 {
+    font-size: 40px;
+  }
+  .world-card {
+    padding-top: 25px;
+    padding-bottom: 22px;
+  }
+  .world-card > .globe {
+    width: 40px;
+    height: 40px;
+  }
+  .world-card strong {
+    font-size: 14px;
+  }
+  .world-card > span:not(.globe) {
+    font-size: 12px;
+  }
+  .worlds-heading h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1100px) {
+  .edition {
+    display: none;
+  }
+  .brand-caption {
+    display: none;
+  }
+  .brand-divider {
+    display: none;
+  }
+  .main-shell {
+    padding-top: 35px;
+  }
+  .page-heading h1 {
+    font-size: 29px;
+    letter-spacing: -1.1px;
+  }
+  .system-badge {
+    padding: 10px 13px;
+  }
+  .explorer-grid {
+    grid-template-columns: minmax(0, 1fr) 295px;
+    gap: 15px;
+  }
+  .dossier {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .hero-planet {
+    height: 150px;
+  }
+  .planet-description {
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 80px;
+  }
+  .solar-map {
+    min-height: 410px;
+  }
+  .time-controls {
+    gap: 5px;
+  }
+  .simulation-controls {
+    padding: 15px;
+  }
+  .playback div > span {
+    display: none;
+  }
+  .map-coordinate {
+    display: none;
+  }
+  .map-bottom {
+    font-size: 12px;
+    left: 15px;
+    right: 15px;
+  }
+  .map-bottom > span:first-child {
+    display: none;
+  }
+  .world-strip {
+    gap: 7px;
+  }
+  .world-card {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .world-card strong {
+    font-size: 12px;
+  }
+  .world-card > span:not(.globe) {
+    font-size: 12px;
+  }
+  .fact-tag {
+    display: none;
+  }
+  .collection-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .app-header {
+    height: 70px;
+    padding: 0 22px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .search-button {
+    border: 0;
+    background: transparent;
+    padding: 5px;
+  }
+  .search-button span,
+  .search-button kbd {
+    display: none;
+  }
+  .help-button {
+    height: 30px;
+    width: 30px;
+  }
+  .main-shell {
+    padding: 30px 22px 0;
+  }
+  .page-heading {
+    margin-bottom: 28px;
+  }
+  .page-heading h1 {
+    font-size: 33px;
+    line-height: 1.3;
+  }
+  .page-heading .eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.6px;
+  }
+  .page-heading p {
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 270px;
+  }
+  .mobile-break {
+    display: block;
+  }
+  .system-badge {
+    display: none;
+  }
+  .workspace-bar nav {
+    gap: 25px;
+  }
+  .nav-tab {
+    font-size: 12px;
+    gap: 7px;
+    padding-bottom: 15px;
+  }
+  .workspace-caption {
+    display: none;
+  }
+  .explorer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .solar-map {
+    min-height: 370px;
+  }
+  .orbit-stage {
+    margin: 0;
+  }
+  .simulation-controls {
+    padding: 15px 18px;
+  }
+  .map-top {
+    top: 12px;
+    left: 19px;
+  }
+  .map-bottom {
+    bottom: 15px;
+    left: 19px;
+  }
+  .map-bottom > span:first-child {
+    display: flex;
+  }
+  .dossier {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    padding: 20px 22px;
+    column-gap: 22px;
+    min-height: 280px;
+  }
+  .dossier-top {
+    position: relative;
+    z-index: 2;
+    grid-column: 1/3;
+    position: absolute;
+    left: 22px;
+    right: 18px;
+    top: 15px;
+  }
+  .hero-planet {
+    grid-column: 1;
+    grid-row: 1/5;
+    height: auto;
+    min-height: 210px;
+  }
+  .hero-planet > .globe {
+    width: 95px;
+    height: 95px;
+  }
+  .planet-orbit {
+    width: 180px;
+  }
+  .dossier-name {
+    grid-column: 2;
+    margin-top: 26px;
+  }
+  .dossier-name h2 {
+    font-size: 30px;
+  }
+  .planet-description {
+    grid-column: 2;
+    min-height: 0;
+    margin: 10px 0 14px;
+    font-size: 12px;
+  }
+  .planet-stats {
+    grid-column: 2;
+    gap: 15px 12px;
+    padding: 14px 0;
+  }
+  .planet-stats dd {
+    font-size: 15px;
+  }
+  .compare-link {
+    grid-column: 2;
+    font-size: 12px;
+    padding-top: 13px;
+  }
+  .worlds-section {
+    margin-top: 26px;
+  }
+  .world-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .world-card {
+    padding: 17px 8px 15px;
+  }
+  .world-card strong {
+    font-size: 12px;
+  }
+  .world-card > span:not(.globe) {
+    font-size: 12px;
+  }
+  .world-card > .globe {
+    margin-bottom: 12px;
+    width: 31px;
+    height: 31px;
+  }
+  .worlds-heading > span {
+    font-size: 12px;
+  }
+  .worlds-heading h2 {
+    font-size: 13px;
+  }
+  .discovery-banner {
+    padding: 16px;
+    gap: 12px;
+  }
+  .discovery-banner p {
+    font-size: 12px;
+  }
+  .app-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 25px 0;
+  }
+  .app-footer > span,
+  .app-footer > div {
+    font-size: 12px;
+  }
+  .compare-panel,
+  .collection-panel {
+    padding: 25px 20px;
+    min-height: 570px;
+  }
+  .section-heading h2 {
+    font-size: 26px;
+  }
+  .section-heading .eyebrow {
+    font-size: 12px;
+  }
+  .section-heading p {
+    font-size: 12px;
+  }
+  .compare-worlds {
+    gap: 25px;
+    margin-top: 35px;
+  }
+  .comparison-row {
+    gap: 15px;
+  }
+  .comparison-row strong {
+    font-size: 20px;
+  }
+  .comparison-row > div > span {
+    font-size: 12px;
+  }
+  .comparison-insight {
+    font-size: 12px;
+  }
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .main-shell {
+    padding: 27px 16px 0;
+  }
+  .app-header {
+    padding: 0 16px;
+  }
+  .page-heading h1 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+  .page-heading h1 em {
+    letter-spacing: -0.6px;
+  }
+  .workspace-bar {
+    margin-bottom: 18px;
+  }
+  .workspace-bar nav {
+    gap: 19px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nav-tab {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .nav-tab svg {
+    width: 14px;
+  }
+  .count {
+    font-size: 12px;
+    padding: 0 3px;
+  }
+  .solar-map {
+    min-height: 300px;
+  }
+  .orbit-stage {
+    min-width: 480px;
+    width: calc(100% + 70px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .map-planet-label {
+    font-size: 12px;
+  }
+  .map-planet {
+    --planet-size: 14px !important;
+  }
+  .map-planet .jupiter {
+    width: 22px;
+    height: 22px;
+  }
+  .map-planet .saturn {
+    width: 20px;
+    height: 20px;
+  }
+  .map-top {
+    font-size: 12px;
+    letter-spacing: 1px;
+    left: 15px;
+    top: 8px;
+  }
+  .map-bottom {
+    font-size: 12px;
+    left: 15px;
+    bottom: 12px;
+  }
+  .map-bottom > span:first-child {
+    display: none;
+  }
+  .sun {
+    width: 27px;
+    height: 27px;
+  }
+  .sun small {
+    font-size: 12px;
+  }
+  .simulation-controls {
+    padding: 13px 12px;
+  }
+  .playback {
+    gap: 8px;
+  }
+  .playback strong {
+    font-size: 12px;
+  }
+  .play-button {
+    width: 30px;
+    height: 30px;
+  }
+  .speed-select select {
+    font-size: 12px;
+    padding: 7px 24px 7px 8px;
+  }
+  .time-controls {
+    gap: 4px;
+  }
+  .elapsed {
+    font-size: 12px;
+    min-width: 37px;
+  }
+  .time-controls > .icon-button {
+    width: 27px;
+  }
+  .dossier {
+    grid-template-columns: 112px 1fr;
+    column-gap: 12px;
+    padding: 18px 16px;
+  }
+  .dossier-top {
+    left: 16px;
+    right: 13px;
+  }
+  .hero-planet > .globe {
+    width: 70px;
+    height: 70px;
+  }
+  .hero-planet {
+    min-height: 200px;
+  }
+  .planet-orbit {
+    width: 125px;
+    height: 90px;
+    top: 80px;
+  }
+  .hero-planet .saturn .planet-ring,
+  .hero-planet .saturn:before {
+    border-width: 9px;
+  }
+  .dossier-name h2 {
+    font-size: 27px;
+  }
+  .dossier-name .eyebrow {
+    font-size: 12px;
+  }
+  .planet-pagination .icon-button {
+    width: 22px;
+  }
+  .planet-description {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .planet-stats dt {
+    font-size: 12px;
+    letter-spacing: 0.8px;
+  }
+  .planet-stats dd {
+    font-size: 13px;
+  }
+  .planet-stats small {
+    font-size: 12px;
+  }
+  .compare-link {
+    font-size: 12px;
+  }
+  .worlds-heading > span {
+    display: none;
+  }
+  .world-card > .globe {
+    width: 29px;
+    height: 29px;
+  }
+  .world-card {
+    padding: 16px 5px 14px;
+  }
+  .world-card > span:not(.globe) {
+    font-size: 12px;
+  }
+  .worlds-heading h2 {
+    font-size: 13px;
+  }
+  .discovery-banner .eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.3px;
+  }
+  .discovery-banner p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .discovery-icon {
+    width: 33px;
+    height: 33px;
+  }
+  .discovery-icon svg {
+    width: 17px;
+  }
+  .app-footer > div {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .app-footer a,
+  .app-footer button {
+    font-size: 12px;
+  }
+  .compare-panel,
+  .collection-panel {
+    padding: 24px 16px;
+  }
+  .section-heading h2 {
+    font-size: 23px;
+  }
+  .section-heading > svg {
+    width: 22px;
+  }
+  .compare-worlds {
+    gap: 20px;
+  }
+  .compare-world > .globe {
+    width: 70px;
+    height: 70px;
+  }
+  .compare-world > .select-wrap select {
+    min-width: 0;
+    width: 128px;
+    font-size: 13px;
+  }
+  .comparison-row {
+    gap: 10px;
+  }
+  .comparison-row strong {
+    font-size: 17px;
+  }
+  .comparison-center > span {
+    font-size: 12px !important;
+  }
+  .comparison-insight {
+    font-size: 12px;
+  }
+  .collection-grid {
+    gap: 10px;
+  }
+  .collection-card {
+    padding: 20px 12px;
+  }
+  .collection-card > .globe {
+    width: 55px;
+    height: 55px;
+  }
+  .collection-card h3 {
+    font-size: 22px;
+  }
+  .collection-card p {
+    font-size: 12px;
+    min-height: 50px;
+  }
+  .collection-card .primary-button {
+    font-size: 12px;
+    padding: 10px 5px;
+  }
+  .empty-collection h3 {
+    font-size: 23px;
+  }
+  .empty-collection p {
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 220px;
+  }
+  .help-dialog {
+    padding: 28px 22px;
+  }
+  .help-dialog h2 {
+    font-size: 30px;
+  }
+  .search-input input {
+    font-size: 12px;
+  }
+  .search-distance {
+    font-size: 12px;
+  }
+  .dialog-footer {
+    font-size: 12px;
+  }
+  .expanded .orbit-stage {
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    left: auto;
+    transform: none;
+  }
+  .solar-map.expanded {
+    inset: 8px;
+  }
+  .expanded .map-bottom > span:last-child {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .world-card:hover {
+    transform: none;
+  }
+  .world-card:hover > .globe {
+    transform: none;
+  }
+}
+
+/* Readable information hierarchy across display sizes. */
+.page-heading p,
+.planet-description {
+  font-size: 1rem;
+}
+.brand-caption,
+.nav-tab,
+.search-button,
+.world-card strong,
+.playback strong,
+.compare-link {
+  font-size: 0.875rem;
+}
+.planet-stats dt,
+.dossier-name .eyebrow,
+.discovery-banner .eyebrow,
+.dossier-top .eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 1.2px;
+}
+.planet-stats dd {
+  font-size: 1.125rem;
+}
+.planet-stats small,
+.world-card > span:not(.globe),
+.playback div > span {
+  font-size: 0.75rem;
+}
+.worlds-heading h2,
+.discovery-banner p {
+  font-size: 0.875rem;
+}
+.planet-description {
+  line-height: 1.75;
+  min-height: 112px;
+}
+.map-planet-label {
+  font-size: 0.75rem;
+}
+.map-planet-label > span {
+  font-size: 0.75rem;
+}
+.belt-label {
+  display: none;
+}
+.map-bottom {
+  font-size: 0.75rem;
+}
+.map-bottom > span:first-child {
+  display: none;
+}
+.map-top {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+.map-coordinate {
+  display: none;
+}
+.map-planet-label > span {
+  display: none !important;
+}
+.planet-target {
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.is-playing .map-planet {
+  will-change: transform;
+}
+.icon-button,
+.planet-pagination .icon-button,
+.help-button,
+.bookmark-button,
+.time-controls > .icon-button {
+  width: 44px;
+  height: 44px;
+}
+.play-button {
+  width: 44px;
+  height: 44px;
+}
+.nav-tab,
+.search-button {
+  min-height: 44px;
+}
+.explorer-grid {
+  animation: panel-arrive 0.35s ease;
+}
+.view-loading {
+  min-height: 600px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.compare-panel,
+.collection-panel {
+  scroll-margin-top: 20px;
+}
+.world-card {
+  min-height: 142px;
+}
+.app-footer {
+  font-size: 0.75rem;
+}
+.app-footer button {
+  font-size: 0.75rem;
+  min-height: 24px;
+}
+.app-footer > div {
+  flex-wrap: wrap;
+}
+.source-link,
+.model-note p,
+.shortcuts > div {
+  font-size: 0.875rem;
+}
+.model-note strong {
+  font-size: 0.875rem;
+}
+.search-input input,
+.section-heading p,
+.collection-card p {
+  font-size: 1rem;
+}
+.world-strip {
+  gap: 10px;
+}
+@media (max-width: 1100px) and (min-width: 801px) {
+  .explorer-grid {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+  .playback div > span {
+    display: none;
+  }
+  .map-planet-label {
+    font-size: 0.75rem;
+  }
+  .world-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .planet-description {
+    min-height: 0;
+    font-size: 0.875rem;
+  }
+  .planet-stats dd {
+    font-size: 1rem;
+  }
+  .nav-tab {
+    font-size: 0.875rem;
+  }
+  .world-card {
+    min-height: 132px;
+  }
+  .app-footer a {
+    font-size: 0.75rem;
+  }
+  .workspace-bar nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .page-heading p {
+    font-size: 0.875rem;
+  }
+  .workspace-bar nav {
+    gap: 12px;
+  }
+  .nav-tab {
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  .nav-tab svg {
+    display: none;
+  }
+  .orbit-stage {
+    width: 100%;
+    min-width: 0;
+    left: auto;
+    transform: none;
+  }
+  .map-planet-label {
+    display: none;
+  }
+  .map-planet.selected .map-planet-label {
+    display: block;
+  }
+  .dossier {
+    grid-template-columns: 1fr;
+  }
+  .hero-planet {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 160px;
+    height: 160px;
+    margin-top: 10px;
+  }
+  .hero-planet > .globe {
+    width: 95px;
+    height: 95px;
+  }
+  .hero-planet .planet-orbit {
+    top: 23px;
+    width: 220px;
+    height: 130px;
+  }
+  .dossier-name,
+  .planet-description,
+  .planet-stats,
+  .compare-link {
+    grid-column: 1;
+  }
+  .dossier-name {
+    margin-top: 0;
+  }
+  .planet-description {
+    font-size: 1rem;
+  }
+  .planet-stats {
+    gap: 22px 12px;
+    padding: 20px 0;
+  }
+  .planet-stats dd {
+    font-size: 1.125rem;
+  }
+  .compare-link {
+    font-size: 0.875rem;
+    padding-top: 20px;
+    padding-bottom: 5px;
+  }
+  .hero-planet .saturn .planet-ring,
+  .hero-planet .saturn:before {
+    border-width: 12px;
+  }
+  .world-card {
+    min-height: 126px;
+  }
+  .world-card strong {
+    font-size: 0.875rem;
+  }
+  .world-card > span:not(.globe) {
+    font-size: 0.75rem;
+  }
+  .discovery-banner p {
+    font-size: 0.875rem;
+  }
+  .discovery-banner .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  .discovery-icon {
+    display: none;
+  }
+  .time-controls .elapsed {
+    display: none;
+  }
+  .speed-select select {
+    font-size: 0.75rem;
+  }
+  .search-distance {
+    display: none;
+  }
+  .comparison-insight {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+  .collection-card p {
+    min-height: 0;
+  }
+  .collection-card .primary-button {
+    font-size: 0.875rem;
+  }
+}
