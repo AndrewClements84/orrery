@@ -69,6 +69,8 @@ This is an educational model, not an ephemeris. Positions start from artistic ph
 
 The app is a standard Next.js static export, suitable for Vercel, Cloudflare Pages, Netlify, or another static host.
 
+For Netlify, import this repository and deploy the `main` branch. The included `netlify.toml` sets Node.js 22, runs `npm run build`, and publishes `out/`. The site uses Netlify's production `URL` for social metadata unless `NEXT_PUBLIC_SITE_URL` is explicitly configured.
+
 The build emits a hash-based Content Security Policy and other security headers in `out/_headers`, and generates matching Vercel header configuration in `vercel.json`. Use `npm run build` as the host's build command. Cloudflare Pages and Netlify consume the exported `_headers` file. Other hosts need an equivalent response-header configuration. GitHub Pages does not support arbitrary response headers; use a compatible host for the full policy.
 
 Regenerate the headers with every build: the script hashes depend on the exact exported HTML. See [SECURITY.md](SECURITY.md) for the threat model and deployment checks.
