@@ -9,6 +9,8 @@
 
 An interactive solar-system playground built with Next.js, React, and TypeScript. Explore eight worlds, set their orbits in motion, compare planetary measurements, and collect the places that catch your curiosity.
 
+[Explore the live app](https://andrewclementsdev-orrery.netlify.app)
+
 ![ORRERY interactive solar-system explorer](public/preview.jpg)
 
 <details>
